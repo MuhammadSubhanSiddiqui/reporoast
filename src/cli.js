@@ -103,7 +103,7 @@ function clearProgressLine() {
 }
 
 function printReport(report) {
-  const repoName = `${report.repository.owner}/${report.repository.name}`;
+  const repoName = report.repository.full_name ?? `${report.repository.owner?.login ?? 'unknown'}/${report.repository.name ?? 'unknown'}`;
   console.log(`RepoRoast report for ${repoName}`);
   console.log(`Grade: ${report.grade} (${report.overallScore}/100)`);
   console.log(report.roast);
